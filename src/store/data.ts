@@ -1,5 +1,6 @@
 import type { IPersonConfig, IPrizeConfig } from '@/types/storeType'
 import { id } from 'zod/v4/locales'
+import { getLocalPrizeImage } from '@/utils/prizeImages'
 
 const originUrl = 'https://to2026.xyz'
 type IPersonConfigWithoutUuid = Omit<IPersonConfig, 'uuid'>
@@ -113,7 +114,7 @@ export const defaultPrizeList = <IPrizeConfig[]>[
         picture: {
             id: '2',
             name: '三等奖',
-            url: `${originUrl}/resource/image/image3.png`,
+            url: getLocalPrizeImage(3),
         },
         separateCount: {
             enable: true,
@@ -134,7 +135,7 @@ export const defaultPrizeList = <IPrizeConfig[]>[
         picture: {
             id: '1',
             name: '二等奖',
-            url: `${originUrl}/resource/image/image2.png`,
+            url: getLocalPrizeImage(2),
         },
         separateCount: {
             enable: false,
@@ -155,7 +156,7 @@ export const defaultPrizeList = <IPrizeConfig[]>[
         picture: {
             id: '0',
             name: '一等奖',
-            url: `${originUrl}/resource/image/image1.png`,
+            url: getLocalPrizeImage(1),
         },
         separateCount: {
             enable: false,
@@ -176,7 +177,7 @@ export const defaultPrizeList = <IPrizeConfig[]>[
         picture: {
             id: '3',
             name: '超级奖',
-            url: `${originUrl}/resource/image/image4.png`,
+            url: getLocalPrizeImage(4),
         },
         separateCount: {
             enable: false,
@@ -197,7 +198,7 @@ export const defaultPrizeList = <IPrizeConfig[]>[
         picture: {
             id: '4',
             name: '特别奖',
-            url: `${originUrl}/resource/image/image5.png`,
+            url: getLocalPrizeImage(5),
         },
         separateCount: {
             enable: false,
@@ -219,7 +220,7 @@ export const defaultCurrentPrize = <IPrizeConfig>{
     picture: {
         id: '2',
         name: '三等奖',
-        url: `${originUrl}/resource/image/image3.png`,
+        url: getLocalPrizeImage(3),
     },
     separateCount: {
         enable: true,
@@ -256,27 +257,27 @@ export const defaultImageList = [
     {
         id: '0',
         name: '一等奖',
-        url: `${originUrl}/resource/image/image1.png`,
+        url: getLocalPrizeImage(1),
     },
     {
         id: '1',
         name: '二等奖',
-        url: `${originUrl}/resource/image/image2.png`,
+        url: getLocalPrizeImage(2),
     },
     {
         id: '2',
         name: '三等奖',
-        url: `${originUrl}/resource/image/image3.png`,
+        url: getLocalPrizeImage(3),
     },
     {
         id: '3',
         name: '超级奖',
-        url: `${originUrl}/resource/image/image4.png`,
+        url: getLocalPrizeImage(4),
     },
     {
         id: '4',
         name: '特别奖',
-        url: `${originUrl}/resource/image/image5.png`,
+        url: getLocalPrizeImage(5),
     },
 ]
 export const defaultPatternList = [21, 38, 55, 54, 53, 70, 87, 88, 89, 23, 40, 57, 74, 91, 92, 76, 59, 42, 25, 24, 27, 28, 29, 46, 63, 62, 61, 78, 95, 96, 97, 20, 19, 31, 48, 66, 67, 84, 101, 100, 32, 33, 93, 65, 82, 99]

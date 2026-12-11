@@ -1,5 +1,5 @@
 import { onUnmounted } from 'vue'
-import TimerWorker from './timerworker.worker?worker'
+import TimerWorker from './timerworker.worker?worker&inline'
 
 export function useTimerWorker(interval: number) {
     let timerWorker: Worker | null = null

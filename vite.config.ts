@@ -3,7 +3,6 @@
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
-import legacy from '@vitejs/plugin-legacy'
 import vue from '@vitejs/plugin-vue'
 import { visualizer } from 'rollup-plugin-visualizer'
 import AutoImport from 'unplugin-auto-import/vite'
@@ -27,11 +26,6 @@ export default defineConfig(({ mode }) => {
         plugins: [
             vue(),
             tailwindcss(),
-            mode === 'file'
-                ? legacy({
-                    additionalLegacyPolyfills: ['regenerator-runtime/runtime'],
-                })
-                : null,
             // vueDevTools(),
             viteCompression({
                 verbose: true,
@@ -117,6 +111,7 @@ export default defineConfig(({ mode }) => {
         },
         build: {
             outDir: mode === 'file' ? 'dist-file' : 'dist',
+            cssCodeSplit: mode !== 'file',
             // Tauri 在 Windows 上使用 Chromium，在 macOS 和 Linux 上使用 WebKit
             // target: (process.env.TAURI_ENV_PLATFORM && mode !== 'file')
             //     ? (process.env.TAURI_ENV_PLATFORM === 'windows' ? 'chrome105' : 'safari13')
@@ -137,10 +132,11 @@ export default defineConfig(({ mode }) => {
             sourcemap: process.env.NODE_ENV === 'development' || !!process.env.TAURI_ENV_DEBUG, // 这个生产环境一定要关闭，不然打包的产物会很大
             rollupOptions: {
                 output: {
+                    ...(mode === 'file' ? { format: 'iife' as const, inlineDynamicImports: true } : {}),
                     chunkFileNames: `js/${chunkName}-[hash].js`, // 引入文件名的名称
                     entryFileNames: `js/${chunkName}-[hash].js`, // 包的入口文件名称
                     assetFileNames: `[ext]/${chunkName}-[hash].[ext]`, // 资源文件像 字体，图片等
-                    manualChunks(id: any): string {
+                    manualChunks: mode === 'file' ? undefined : function (id: any): string {
                         if (id.includes('node_modules')) {
                             return id
                                 .toString()

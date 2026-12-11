@@ -1,3 +1,11 @@
+import templateZh from '../../public/人口登记表-zhCn.xlsx?url&inline'
+import templateEn from '../../public/personListTemplate-en.xlsx?url&inline'
+
+export function localTemplateUrl(path: string): string {
+    if (import.meta.env.MODE !== 'file') return path
+    return path.includes('personListTemplate-en') ? templateEn : templateZh
+}
+
 export function readFileBinary(file: File | Blob): Promise<string> {
     return new Promise((resolve) => {
         const reader = new FileReader()
@@ -36,7 +44,7 @@ export function readFileDataAsBlob(file: File): Promise<{ data: Blob, fileName: 
 }
 
 export async function readLocalFileAsArraybuffer(path: string): Promise<ArrayBuffer> {
-    const response = await fetch(path)
+    const response = await fetch(localTemplateUrl(path))
     const arrayBuffer = await response.arrayBuffer()
     return arrayBuffer
 }

@@ -10,9 +10,9 @@ import { loadingKey } from '@/components/Loading'
 import i18n from '@/locales/i18n'
 import useStore from '@/store'
 import { addOtherInfo } from '@/utils'
-import { readFileBinary, readLocalFileAsArraybuffer } from '@/utils/file'
+import { localTemplateUrl, readFileBinary, readLocalFileAsArraybuffer } from '@/utils/file'
 import { tableColumns } from './columns'
-import ImportExcelWorker from './importExcel.worker?worker'
+import ImportExcelWorker from './importExcel.worker?worker&inline'
 
 type IBasePersonConfig = Pick<IPersonConfig, 'uid' | 'name' | 'department' | 'identity' | 'avatar'>
 
@@ -106,7 +106,7 @@ export function useViewModel({ exportInputFileRef }: { exportInputFileRef: Ref<H
         // 下载
         const templateFileName = i18n.global.t('data.xlsxName')
         const fileUrl = `${baseUrl}${templateFileName}`
-        fetch(fileUrl)
+        fetch(localTemplateUrl(fileUrl))
             .then(res => res.blob())
             .then((blob) => {
                 const url = window.URL.createObjectURL(blob)

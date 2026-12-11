@@ -5,7 +5,7 @@ import { loadingKey, loadingState } from '@/components/Loading'
 // import PlayMusic from '@/components/PlayMusic/index.vue'
 
 provide(loadingKey, loadingState)
-const isDemo = import.meta.env.MODE === 'demo'
+const isDemo = false
 </script>
 
 <template>
